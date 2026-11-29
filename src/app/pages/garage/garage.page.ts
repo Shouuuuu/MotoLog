@@ -27,15 +27,13 @@ import { Motorcycle } from '../../models/vehicle.model';
   templateUrl: './garage.page.html',
   styleUrl: './garage.page.scss',
   standalone: true,
-  imports: [IonButton, 
+  imports: [
     FormsModule,
     IonHeader,
     IonToolbar,
     IonContent,
     IonModal,
     IonIcon,
-    IonButton,
-    IonTitle,
   ],
 })
 export class GaragePage {

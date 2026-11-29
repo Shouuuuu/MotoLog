@@ -32,7 +32,7 @@ import { MaintenanceTask, VehiclePart } from '../../models/vehicle.model';
   templateUrl: './vehicle-detail.page.html',
   styleUrl: './vehicle-detail.page.scss',
   standalone: true,
-  imports: [IonItem, IonButton, 
+  imports: [
     FormsModule,
     IonHeader,
     IonToolbar,

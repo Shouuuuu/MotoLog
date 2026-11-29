@@ -106,16 +106,19 @@ export class Logbook {
 
       await LocalNotifications.cancel({ notifications: [{ id: this.REMINDER_NOTIF_ID }] });
 
-      await LocalNotifications.schedule({
-        notifications: [
-          {
-            id: this.REMINDER_NOTIF_ID,
-            title: 'MotoLog · Odometer Check',
-            body: "Don't forget to update your ride's odometer today so your PMS alerts stay accurate!",
-            schedule: { at: new Date(Date.now() + 24 * 60 * 60 * 1000) },
+     await LocalNotifications.schedule({
+      notifications: [
+        {
+          id: this.REMINDER_NOTIF_ID,
+          title: 'MotoLog · Odometer Check',
+          body: "Don't forget to update your ride's odometer today so your PMS alerts stay accurate!",
+          schedule: {
+            at: new Date(Date.now() + 24 * 60 * 60 * 1000),
+            allowWhileIdle: true,
           },
-        ],
-      });
+        },
+      ],
+    });
     } catch {
       
     }
@@ -266,7 +269,7 @@ export class Logbook {
       this._serviceRecords.set(data.serviceRecords ?? []);
       this._parts.set(data.parts ?? []);
     } catch {
-      
+
     }
   }
 }
