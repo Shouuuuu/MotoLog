@@ -43,7 +43,6 @@
   }
 }
 
-/* Telemetry Gauges (Frosted Glass) */
 .telemetry-grid {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
@@ -142,7 +141,6 @@
   }
 }
 
-/* Evenly Proportioned Quick Action Bar */
 .quick-actions {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -187,7 +185,6 @@
   }
 }
 
-/* Segment Tabs */
 .garage-segment {
   --background: rgba(18, 17, 29, 0.75);
   border: 1px solid rgba(167, 139, 250, 0.18);
@@ -211,7 +208,6 @@
   gap: 12px;
 }
 
-/* Frosted Glass PMS Card */
 .pms-card {
   background: linear-gradient(
     145deg,
@@ -286,7 +282,6 @@
   }
 }
 
-/* Progress Bar */
 .progress-section {
   margin-top: 12px;
 }
@@ -336,7 +331,6 @@
   }
 }
 
-/* 3 Evenly Balanced Buttons (Done / Edit / Remove) */
 .task-actions-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -391,7 +385,6 @@
   }
 }
 
-/* Frosted Glass Fuel & Parts Cards */
 .info-card {
   background: linear-gradient(
     145deg,

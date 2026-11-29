@@ -55,24 +55,19 @@ export class VehicleDetailPage implements OnInit {
 
   activeSection: 'pms' | 'fuel' | 'parts' = 'pms';
 
-  // Modal states
   activeModal: 'odo' | 'fuel' | 'pms' | 'part' | null = null;
 
-  // Odometer form
   newOdometer: number | null = null;
 
-  // Fuel form
   fuelOdo: number | null = null;
   fuelLiters: number | null = null;
   fuelCost: number | null = null;
 
-  // PMS Task form
   taskName = '';
   taskIntervalKm: number | null = null;
   editingTaskId: string | null = null;
   taskLastDoneOdo: number | null = null;
 
-  // Part form
   partName = '';
   partCategory: VehiclePart['category'] = 'CVT / Drivetrain';
   partBrand = '';

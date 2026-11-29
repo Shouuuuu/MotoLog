@@ -9,7 +9,6 @@
 
 <ion-content class="ion-padding">
   @if (logbook.activeVehicle(); as bike) {
-    <!-- Vehicle Identity Header -->
     <div class="bike-banner">
       <div class="banner-left">
         <span class="plate-tag">{{ bike.plateNumber }}</span>
@@ -17,7 +16,6 @@
       </div>
     </div>
 
-    <!-- Hero Telemetry Cluster -->
     <div class="telemetry-grid">
       <div class="gauge-card odo-card" (click)="openModal('odo')">
         <div class="gauge-header-row">
@@ -95,7 +93,6 @@
               </span>
             </div>
 
-            <!-- Interval Wear Progress Bar -->
             <div class="progress-section">
               <div class="progress-labels tabular-nums">
                 <span>
@@ -116,7 +113,6 @@
               </div>
             </div>
 
-            <!-- 3 Evenly Proportioned Action Buttons -->
             <div class="task-actions-grid">
               <button type="button" class="done-btn confirm" (click)="markTaskDone(task)">
                 <ion-icon name="checkmark-outline"></ion-icon>
@@ -140,7 +136,6 @@
       </div>
     }
 
-    <!-- 2. FUEL LOGS VIEW -->
     @if (activeSection === 'fuel') {
       <div class="list-stack">
         @for (log of logbook.activeFuelLogs(); track log.id) {
@@ -159,7 +154,6 @@
       </div>
     }
 
-    <!-- 3. PARTS & SERVICE HISTORY VIEW -->
     @if (activeSection === 'parts') {
       <div class="sub-header">INSTALLED PARTS ({{ logbook.activeParts().length }})</div>
       <div class="list-stack">
@@ -200,7 +194,6 @@
     }
   }
 
-  <!-- ACTION MODALS -->
   <ion-modal [isOpen]="activeModal !== null" (didDismiss)="closeModal()">
     <ng-template>
       <div class="modal-shell">

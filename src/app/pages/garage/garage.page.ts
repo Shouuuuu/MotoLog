@@ -7,7 +7,7 @@ import {
   IonContent,
   IonModal,
   IonIcon, IonButton, 
-  IonTitle, IonButtons } from '@ionic/angular';
+  IonTitle} from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
   add,
@@ -27,7 +27,7 @@ import { Motorcycle } from '../../models/vehicle.model';
   templateUrl: './garage.page.html',
   styleUrl: './garage.page.scss',
   standalone: true,
-  imports: [IonButtons, IonButton, 
+  imports: [IonButton, 
     FormsModule,
     IonHeader,
     IonToolbar,

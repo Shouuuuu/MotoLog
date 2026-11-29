@@ -24,7 +24,6 @@ export class Logbook {
   private readonly _serviceRecords = signal<ServiceRecord[]>([]);
   private readonly _parts = signal<VehiclePart[]>([]);
 
-  // Optional banner message when 3+ days auto-estimate runs
   readonly autoSyncNotice = signal<string | null>(null);
 
   readonly vehicles = this._vehicles.asReadonly();
@@ -64,7 +63,7 @@ export class Logbook {
     this.scheduleInactivityReminder();
   }
 
-  // --- 3-Day Auto Estimate (+25 km/day if idle >= 3 days) ---
+
   private applyThreeDayAutoEstimate() {
     const now = Date.now();
     const threeDaysMs = 3 * 24 * 60 * 60 * 1000;
@@ -99,13 +98,12 @@ export class Logbook {
     }
   }
 
-  // --- 24-Hour Local Push Notification Reminder ---
+
   async scheduleInactivityReminder() {
     try {
       const perm = await LocalNotifications.requestPermissions();
       if (perm.display !== 'granted') return;
 
-      // Cancel previous 24h timer and reset it to 24 hours from now
       await LocalNotifications.cancel({ notifications: [{ id: this.REMINDER_NOTIF_ID }] });
 
       await LocalNotifications.schedule({
@@ -119,11 +117,11 @@ export class Logbook {
         ],
       });
     } catch {
-      // Safe fallback when running in a standard desktop web browser
+      
     }
   }
 
-  // --- Garage & Vehicle Selection ---
+
   selectVehicle(vehicleId: string) {
     this._selectedVehicleId.set(vehicleId);
   }
@@ -152,7 +150,7 @@ export class Logbook {
     this.scheduleInactivityReminder();
   }
 
-  // Quick one-tap increment or decrement (-5, -1, +1, +5, +10, +25, +50 km)
+
   incrementOdometer(vehicleId: string, deltaKm: number) {
     const bike = this._vehicles().find((v) => v.id === vehicleId);
     if (!bike || deltaKm === 0) return;
@@ -177,7 +175,6 @@ export class Logbook {
     return { overdue, dueSoon };
   }
 
-  // --- PMS Tasks ---
   addTask(task: MaintenanceTask) {
     this._tasks.update((list) => [task, ...list]);
     this.saveToStorage();
@@ -242,13 +239,11 @@ export class Logbook {
     this.updateOdometer(log.vehicleId, log.odometer);
   }
 
-  // --- Vehicle Parts ---
   addVehiclePart(part: VehiclePart) {
     this._parts.update((list) => [part, ...list]);
     this.updateOdometer(part.vehicleId, part.installedOdometer);
   }
 
-  // --- LocalStorage Persistence ---
   private saveToStorage() {
     const payload = {
       vehicles: this._vehicles(),
@@ -271,7 +266,7 @@ export class Logbook {
       this._serviceRecords.set(data.serviceRecords ?? []);
       this._parts.set(data.parts ?? []);
     } catch {
-      // Ignore corrupt storage
+      
     }
   }
 }

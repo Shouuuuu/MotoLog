@@ -41,7 +41,6 @@
     <div class="vehicle-list">
       @for (bike of logbook.vehicles(); track bike.id) {
         <div class="ride-card" (click)="openVehicleDashboard(bike.id)">
-          <!-- Card Header: Vehicle Icon + Name + Status Pill -->
           <div class="ride-card-top">
             <div class="ride-identity">
               <div class="ride-avatar">
@@ -57,7 +56,6 @@
             </div>
           </div>
 
-          <!-- Status Banner inside Card -->
           <div class="ride-status-row">
             @if (logbook.getVehicleAlertCount(bike.id).overdue > 0) {
               <div class="status-badge overdue">
@@ -77,7 +75,6 @@
             }
           </div>
 
-          <!-- Card Footer: Odometer Box + Open Action -->
           <div class="ride-card-footer">
             <div class="odo-box">
               <span class="odo-caption">CURRENT ODOMETER</span>
@@ -94,7 +91,6 @@
     </div>
   }
 
-  <!-- Modal: Register New Vehicle -->
   <ion-modal [isOpen]="isRegisterModalOpen" (didDismiss)="closeRegisterModal()">
     <ng-template>
       <div class="modal-shell">
